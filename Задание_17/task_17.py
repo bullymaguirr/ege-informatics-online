@@ -24,11 +24,23 @@ a = [int(x) for x in open('17(1).txt')]
 c = [] # Cюда буду заносить ответы
 a_4 = [x for x in a if abs(x) % 10 == 4 and 999 < abs(x) < 10000]
 for i in range(len(a)-2):
-    if (a[i] in a_4) + (a[i+1] in a_4) + (a[i+2] in a_4):
+    if (a[i] in a_4) + (a[i+1] in a_4) + (a[i+2] in a_4) == 1:
         if (a[i] + a[i+1] + a[i+2]) > max(a_4):
-            c.append(a[i] + a[i+1]+a[i+2])
+            c.append(a[i]+a[i+1]+a[i+2])
 print(len(c), max(c))
 
+a = [int(x) for x in open('17(1).txt')]
+
+def ch(x): return abs(x)%10==4 and 1000<=abs(x)<10000
+
+mx = max( x for x in a if ch(x) )
+
+ans = []
+
+for x,y,z in zip(a,a[1:],a[2:]):
+    if ch(x)+ch(y)+ch(z)==1 and x+y+z>mx:
+        ans.append(x+y+z)
+print(len(ans), max(ans))
 
 
 
